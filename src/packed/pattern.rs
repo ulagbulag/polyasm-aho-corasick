@@ -369,7 +369,7 @@ fn is_equal(x: &[u8], y: &[u8]) -> bool {
 unsafe fn is_equal_raw(mut x: *const u8, mut y: *const u8, n: usize) -> bool {
     cfg_select! {
         target_arch = "polyasm" => {
-            polyasm_plugin_memory::__compare(x, y, n) == 0
+            <u8 as polyasm_plugin_memory::Memory>::compare(x, y, n) == 0
         }
         _ => {
             // If we don't have enough bytes to do 4-byte at a time loads, then
